@@ -5,10 +5,10 @@ export const getPeriod = (fromdate: string, todate: string): string => {
     const parseMonth = (d: string) => Number(d.replace(/.*年/, '').replace('月', '')) - 1
     const f = new Date(parseYear(fromdate), parseMonth(fromdate), 1)
     const t = todate == '現在' ? new Date() : new Date(parseYear(todate), parseMonth(todate), 1)
-    const diffdate = t.getTime() - f.getTime()
-    const diff = new Date(diffdate)
-    const diffMonth = diff.getMonth()
-    const diffYear = diff.getFullYear() - 1970
+    // 開始月と終了月の両方を含む月数で数える（同月なら1ヶ月）
+    const totalMonths = (t.getFullYear() - f.getFullYear()) * 12 + (t.getMonth() - f.getMonth()) + 1
+    const diffYear = Math.floor(totalMonths / 12)
+    const diffMonth = totalMonths % 12
     return (diffYear > 0 ? `${diffYear}年` : '') + `${diffMonth}ヶ月`
 }
 
